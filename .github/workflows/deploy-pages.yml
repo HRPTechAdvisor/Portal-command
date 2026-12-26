@@ -18,6 +18,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Run Skyfront regression tests
+        run: |
+          node --check dist/game.js
+          node --test tests/skyfront.test.cjs
+          cmp index.html dist/index.html
+          cmp game.js dist/game.js
+          cmp style.css dist/style.css
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p dist
@@ -26,5 +33,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          name: github-pages-${{ github.run_attempt }}
+      # Allow the uploaded artifact to become visible to the Pages API.
+      - run: sleep 12
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
