@@ -18,3 +18,11 @@ Original procedural map, graphics, names and interface. No external assets or ru
 - Support: Portal Relay and adequate power unlock Nuclear Command Silo. A fictional Nova Nuke has a charge timer, cost, visible target warning, cooldown, and arcade shockwave. Aegis towers reduce strike damage to nearby allies. The original orbital strike remains available.
 - Defenses: automated Sentinel and Titan defense towers, armored walls, and field engineers that repair nearby assets. AI expands its defenses, deploys aircraft, and can launch telegraphed fictional superweapons on Commander and Veteran difficulty.
 - Touch: dedicated Fortify, Air and Support tabs, cancel placement, tap-to-build wall chains, and touchscreen gate controls.
+
+## V1.2 — Command Interface
+- Reworked tactical HUD: health of both command cores, raid countdown, passive alloy income, remaining power, force capacity and production load.
+- A larger camera-first battlefield, tactical minimap, explicit fit-map, base focus, focus selection, zoom, and collapsible command dock.
+- Touch drag pans even when units are selected; use Select mode to box-select or add units. Pinch supports zoom and pan together. Desktop retains drag box selection and right-click orders.
+- Assign and recall three control groups from the dock, or Shift+1–3 / 1–3. Q/W/E/R/T choose the production tabs.
+- Responsive unit cards with costs, construction prerequisites, cooldowns, production times and power requirements; cancellable queue with an 80% alloy refund.
+- Pause-safe control manual/settings, restart confirmation, rendering quality, reduced effects, team color contrast, and range ring settings saved locally.

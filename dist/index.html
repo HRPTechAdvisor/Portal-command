@@ -1,14 +1,69 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#071315"><title>Portal Command — HRP Game Studios</title><meta name="description" content="An original tactical real-time strategy game. Build, command, conquer the frontier."><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10191e">
+<meta name="description" content="Portal Command: an original real-time strategy game by HRP Game Studios.">
+<title>Portal Command — HRP Game Studios</title>
+<link rel="stylesheet" href="style.css">
+</head>
 <body><div id="app">
-<header><div class="brand"><div class="logo"><i></i><i></i><i></i></div><div><div class="studio">HRP GAME STUDIOS</div><h1>PORTAL<span>COMMAND</span></h1></div></div><div class="stats"><div class="stat"><span>◆ ALLOY</span><b id="money">0</b></div><div class="stat"><span>ϟ POWER</span><b id="power">0</b></div><div class="stat"><span>◈ FORCE</span><b id="force">0</b></div></div><div class="topcontrols"><button id="pause" title="Pause">Ⅱ</button><button id="speed" title="Game speed">1×</button><button id="restart" title="Restart mission">↻</button></div></header>
-<main><section class="battlefield" id="field"><canvas id="battle" aria-label="Interactive real-time battle map"></canvas><div class="mission"><div class="mission-top"><span class="live"></span> OPERATION <b>IRON HORIZON</b></div><div id="objective">Destroy the Crimson Dominion command core.</div><div class="enemybar"><span></span></div><div class="mission-foot"><span id="timer">00:00</span><span id="phase">ESTABLISH CONTROL</span></div></div>
-<div class="strike-warning" id="strikeWarning" hidden></div><div class="modebar" id="modebar" hidden><span id="modeText"></span><button id="cancelBuild">Cancel</button></div><div class="info" id="info">Select your units, then tap terrain to move.</div><div class="maptools"><button id="zoomIn" title="Zoom in">+</button><button id="zoomOut" title="Zoom out">−</button><button id="home" title="Center on base">⌂</button></div>
-<div class="orderbar"><button id="all">▦ <span>All army</span></button><button id="attack">⚔ <span>Attack move</span></button><button id="hold">■ <span>Stop</span></button><button id="repair">✚ <span>Repair</span></button></div><div class="floating" id="floating"></div></section>
-<aside><div class="asidehead"><div><small>FIELD COMMAND</small><strong>Operations</strong></div><div class="status"><i></i> ONLINE</div></div>
-<div class="mapwrap"><canvas id="mini"></canvas><div class="mapbottom"><span>SECTOR 07</span><span>N ↑</span></div></div>
-<div class="selection"><div class="selectionicon" id="selicon">◎</div><div><b id="selname">No units selected</b><small id="seldetail">Tap friendly units to command</small></div></div>
-<div class="tabs" role="group" aria-label="Construction and production"><button class="active" data-tab="build">Build</button><button data-tab="fortify">Fortify</button><button data-tab="train">Deploy</button><button data-tab="air">Air</button><button data-tab="support">Support</button></div><div class="contextbar" id="contextbar" hidden><button id="gateToggle" hidden>Toggle gate lock</button><button id="forwardRally" hidden>Set forward rally</button></div><div id="cards" class="cards"></div><div id="queue"></div><div class="footer"><span>FRONTIER SYSTEMS</span><span>V1.1 · SKYFRONT</span></div></aside></main>
-<div id="guide" class="overlay"><div class="brief"><div class="briefmark">PC</div><div class="eyebrow">HRP GAME STUDIOS PRESENTS</div><h2>PORTAL<br><em>COMMAND</em></h2><p>Take command of the Azure Vanguard. Establish your base, harvest alloy, build an army and eliminate the Crimson Dominion.</p><div class="brief-grid"><div><b>01 / BUILD</b><span>Raise power, walls, gates and defense towers.</span></div><div><b>02 / DEPLOY</b><span>Deploy infantry, armor, aircraft and engineers.</span></div><div><b>03 / COMMAND</b><span>Tap units to command. Fortify, secure the skies and unleash fictional superweapons.</span></div></div><label>DIFFICULTY <select id="difficulty"><option value="easy">Recruit</option><option value="normal" selected>Commander</option><option value="hard">Veteran</option></select></label><button id="start">ENTER BATTLEFIELD <span>▶</span></button><small>Touch / Mouse · No download · Single-player skirmish</small></div></div>
-<div id="result" class="overlay hidden"><div class="brief result"><div class="eyebrow">MISSION DEBRIEF</div><h2 id="resultTitle">VICTORY</h2><p id="resultText"></p><button id="again">NEW SKIRMISH</button></div></div>
+<header class="hud">
+ <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div><div><div class="studio">HRP GAME STUDIOS</div><h1>PORTAL<span>COMMAND</span></h1></div></div>
+ <div class="stats" aria-label="Resources">
+   <div class="stat alloy"><span class="statIcon" aria-hidden="true">◆</span><div><span class="statLabel">ALLOY</span><b id="money">0</b><small id="income">+0/s passive</small></div></div>
+   <div class="stat powerStat"><span class="statIcon" aria-hidden="true">ϟ</span><div><span class="statLabel">POWER</span><b id="power">0</b><div class="meter powerMeter"><i id="powerFill"></i></div><small id="powerReserve">Reserve 0</small></div></div>
+   <div class="stat forceStat"><span class="statIcon" aria-hidden="true">◈</span><div><span class="statLabel">FORCE</span><b id="force">0</b><div class="meter"><i id="forceFill"></i></div><small id="forceMix">0 air</small></div></div>
+ </div>
+ <div class="topcontrols" role="group" aria-label="Game controls"><button id="pause" title="Pause (Space)" aria-label="Pause">Ⅱ</button><button id="speed" title="Change game speed" aria-label="Game speed">1×</button><button id="help" title="Controls and settings" aria-label="Controls and settings">?</button><button id="restart" title="Restart mission" aria-label="Restart mission">↻</button></div>
+</header>
+<main>
+ <section class="battlefield" id="field" aria-label="Battlefield"><canvas id="battle" aria-label="Interactive battle map. Tap a friendly unit then tap terrain to order it."></canvas>
+   <div class="battleTop">
+    <div class="mission"><div class="mission-top"><span class="live" aria-hidden="true"></span> OPERATION <b>IRON HORIZON</b><button id="objectiveToggle" aria-label="Toggle mission details" title="Toggle mission details">⌄</button></div>
+       <div id="objectiveDetails"><div id="objective">Destroy the Crimson Dominion command core.</div><div class="baseHealth"><div class="healthRow"><span>VANGUARD</span><span id="ownCorePct">100%</span></div><div class="corebar friendlybar"><span id="ownCoreFill"></span></div><div class="healthRow enemy"><span>DOMINION</span><span id="enemyCorePct">100%</span></div><div class="corebar enemybar"><span></span></div></div></div>
+       <div class="mission-foot"><span id="timer">00:00</span><span id="raidTimer">RAID 00:40</span></div>
+       <div id="phase" class="phase">ESTABLISH CONTROL</div>
+    </div>
+    <div class="maptools" role="group" aria-label="Camera tools"><button id="zoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out (−)" aria-label="Zoom out">−</button><button id="home" title="Center on base (F)" aria-label="Center on base">⌂</button><button id="fitMap" title="Fit entire map" aria-label="Fit entire map">⛶</button><output id="zoomValue" aria-label="Camera zoom">100%</output></div>
+   </div>
+   <div class="strike-warning" id="strikeWarning" role="status" hidden></div>
+   <div class="floating" id="floating" role="status"></div>
+   <div class="battleBottom">
+    <div class="modebar" id="modebar" hidden><span id="modeText"></span><button id="cancelBuild">Cancel</button></div>
+    <div class="info" id="info" role="status">Select a unit to begin.</div>
+    <div class="orderbar" role="group" aria-label="Unit orders">
+      <button id="all" title="Select all combat units (A)"><span class="orderIcon">▦</span><span>All army</span><kbd>A</kbd></button>
+      <button id="attack" title="Toggle attack move"><span class="orderIcon">⚔</span><span>Attack move</span></button>
+      <button id="hold" title="Stop selected units"><span class="orderIcon">■</span><span>Stop</span></button>
+      <button id="repair" title="Repair selected units"><span class="orderIcon">✚</span><span>Repair</span></button>
+      <div class="controlSeam" aria-hidden="true"></div>
+      <button id="panMode" title="Drag to pan the camera" aria-label="Pan mode" aria-pressed="false"><span class="orderIcon">✥</span><span>Pan</span></button>
+      <button id="boxMode" title="Drag a selection box" aria-label="Box selection" aria-pressed="false"><span class="orderIcon">▧</span><span>Select</span></button>
+    </div>
+   </div>
+ </section>
+ <aside id="commandDock" aria-label="Command operations">
+  <div class="asidehead"><div><small>TACTICAL COMMAND</small><strong>Operations</strong></div><button id="dockToggle" title="Expand battlefield" aria-label="Collapse command panel" aria-expanded="true">−</button></div>
+  <div class="recon">
+    <div class="mapwrap"><canvas id="mini" aria-label="Minimap. Tap to move the camera." tabindex="0"></canvas><div class="mapbottom"><span><i class="allyLegend"></i> ALLIES</span><span><i class="enemyLegend"></i> ENEMY</span><span>N ↑</span></div></div>
+    <div class="selection"><div class="selectionicon" id="selicon">◎</div><div class="selectionCopy"><b id="selname">No units selected</b><small id="seldetail">Tap friendly units to command</small><div class="meter selectionMeter"><i id="selectionFill"></i></div></div><button id="focusSelection" title="Center on selection" aria-label="Center on selected units">⌖</button></div>
+  </div>
+  <div class="squadBar" aria-label="Control groups"><span>SQUADS</span><button id="squad1" title="Recall squad 1">1 <i id="squadCount1">—</i></button><button id="squad2" title="Recall squad 2">2 <i id="squadCount2">—</i></button><button id="squad3" title="Recall squad 3">3 <i id="squadCount3">—</i></button><button id="saveSquad" aria-pressed="false" title="Save selected units to a squad">Assign</button></div>
+  <div class="tabs" role="group" aria-label="Construction and production">
+    <button class="active" data-tab="build" aria-pressed="true"><span>⬡</span>Build</button><button data-tab="fortify" aria-pressed="false"><span>▥</span>Fortify</button><button data-tab="train" aria-pressed="false"><span>▰</span>Deploy</button><button data-tab="air" aria-pressed="false"><span>✈</span>Air</button><button data-tab="support" aria-pressed="false"><span>✦</span>Support</button>
+  </div>
+  <div class="contextbar" id="contextbar" hidden><button id="gateToggle" hidden>Toggle gate lock</button><button id="forwardRally" hidden>Set forward rally</button></div>
+  <div class="catalogHead"><span id="catalogTitle">BASE CONSTRUCTION</span><span id="catalogCount">8 options</span></div>
+  <div id="cards" class="cards" aria-label="Available structures and units"></div>
+  <div class="production"><div class="productionTitle"><span>PRODUCTION QUEUE</span><b id="queueCount">0 / 8</b></div><div id="queue" aria-label="Queued units"></div></div>
+  <div class="footer"><span>HRP GAME STUDIOS</span><span>V1.2 · COMMAND INTERFACE</span></div>
+ </aside>
+</main>
+<button id="restoreDock" class="restoreDock" title="Show command panel" hidden>▦ Operations</button>
+<div id="guide" class="overlay"><div class="brief welcome"><div class="briefmark" aria-hidden="true">PC</div><div class="eyebrow">HRP GAME STUDIOS</div><h2>PORTAL<br><em>COMMAND</em></h2><p>Lead the Azure Vanguard. Establish your base, harvest alloy, command your forces and conquer the Crimson Dominion.</p><div class="brief-grid"><div><span class="briefIcon">⬡</span><b>BUILD & FORTIFY</b><span>Construct defenses, gates and factories.</span></div><div><span class="briefIcon">✈</span><b>DEPLOY FORCES</b><span>Train armor, aircraft and support.</span></div><div><span class="briefIcon">⌖</span><b>COMMAND</b><span>Tap units, then terrain or enemy targets.</span></div></div><label class="difficultyLabel">DIFFICULTY <select id="difficulty"><option value="easy">Recruit</option><option value="normal" selected>Commander</option><option value="hard">Veteran</option></select></label><button id="start" class="primary">ENTER BATTLEFIELD <span>▶</span></button><small>Touch / mouse / keyboard · Single-player skirmish</small></div></div>
+<div id="result" class="overlay hidden"><div class="brief result"><div class="eyebrow">MISSION DEBRIEF</div><h2 id="resultTitle">VICTORY</h2><p id="resultText"></p><button id="again" class="primary">NEW SKIRMISH</button></div></div>
+<div id="settings" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="brief settingsPanel"><div class="settingsHeader"><div><div class="eyebrow">FIELD MANUAL</div><h2 id="settingsTitle">Controls & settings</h2></div><button id="closeSettings" aria-label="Close settings">×</button></div><div class="settingsGrid"><section><h3>Touch & mouse</h3><dl><dt>Tap / left click</dt><dd>Select units, place buildings or issue orders.</dd><dt>Drag / pinch</dt><dd>Touch drags pan; select Box to drag-select. Pinch to zoom. On desktop, drag to select; middle drag pans.</dd><dt>Squads</dt><dd>Select units, tap Assign, then a squad slot. Tap the slot to recall.</dd></dl></section><section><h3>Keyboard</h3><dl><dt>A / Space / F</dt><dd>All army / pause / center base</dd><dt>Q W E R T</dt><dd>Build, Fortify, Deploy, Air, Support</dd><dt>1–3 / Shift+1–3</dt><dd>Recall / assign squads</dd><dt>Arrow keys / + −</dt><dd>Pan / zoom camera</dd><dt>G / Escape</dt><dd>Gate lock / cancel and deselect</dd></dl></section></div><h3>Display</h3><label class="settingRow"><span>Rendering quality<small>Eco mode lowers the rendering resolution.</small></span><select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="eco">Eco</option></select></label><label class="settingRow"><span>High-contrast teams<small>Blue and amber factions.</small></span><input type="checkbox" id="contrast"></label><label class="settingRow"><span>Reduced effects<small>Fewer particles and less interface animation.</small></span><input type="checkbox" id="reducedEffects"></label><label class="settingRow"><span>Defense range rings<small>Show range for selected defensive structures.</small></span><input type="checkbox" id="rangeRings" checked></label><button id="resumeSettings" class="primary">RETURN TO BATTLEFIELD</button></div></div>
+<div id="restartConfirm" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="restartTitle"><div class="brief confirmPanel"><h2 id="restartTitle">Restart skirmish?</h2><p>Current match progress will be lost.</p><div class="confirmActions"><button id="keepPlaying">Keep playing</button><button id="confirmRestart" class="primary">Restart</button></div></div></div>
 </div><script src="game.js"></script></body></html>
