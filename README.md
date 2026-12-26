@@ -10,3 +10,11 @@ Select units by tapping or clicking. Drag a selection box, tap a destination, or
 Mouse wheel / +/- zoom; minimap centers camera; arrow keys pan; A selects army; Space pauses; F centers home. Touch supports pinch zoom, tap orders and minimap navigation.
 
 Original procedural map, graphics, names and interface. No external assets or runtime dependencies. Single-player AI skirmish.
+
+## V1.1 — Fortification & Skyfront
+- Fortify: draw or tap two endpoints for wall chains; tap the same point twice for a single segment. Replace a wall with a gate, or place standalone gates. Select a gate and toggle its lock (keyboard G). Enemy ground units cannot cross closed barriers; allies use automatic gates.
+- Türkiye Outpost: forward building range and passive alloy. Select the outpost and set a forward rally to deliver Rapid Response reinforcements there.
+- Air: construct Skyport Airfield after the Armor Foundry, then deploy interceptors, gunships and bombers. Skyguard towers and Skyhunter rovers counter aircraft.
+- Support: Portal Relay and adequate power unlock Nuclear Command Silo. A fictional Nova Nuke has a charge timer, cost, visible target warning, cooldown, and arcade shockwave. Aegis towers reduce strike damage to nearby allies. The original orbital strike remains available.
+- Defenses: automated Sentinel and Titan defense towers, armored walls, and field engineers that repair nearby assets. AI expands its defenses, deploys aircraft, and can launch telegraphed fictional superweapons on Commander and Veteran difficulty.
+- Touch: dedicated Fortify, Air and Support tabs, cancel placement, tap-to-build wall chains, and touchscreen gate controls.
