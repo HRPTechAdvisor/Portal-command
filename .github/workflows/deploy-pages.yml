@@ -18,17 +18,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Run Skyfront regression tests
+      - name: Verify unified release
         run: |
-          node --check dist/game.js
-          node --test tests/skyfront.test.cjs
-          cmp index.html dist/index.html
-          cmp game.js dist/game.js
-          cmp style.css dist/style.css
+          for js in dist/*.js; do node --check "$js"; done
+          node --test tests/*.test.cjs
+          python3 scripts/build_locales.py --check
+          python3 scripts/build_wasm.py --check
+          bash scripts/verify_native.sh
+          python3 assets/hrp-foundry-02/validate.py assets/hrp-foundry-02
+          python3 scripts/verify_release.py
+          for asset in dist/*; do cmp "$asset" "$(basename "$asset")"; done
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p dist
-          cp index.html dist/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

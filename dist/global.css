@@ -1,0 +1,46 @@
+/* Responsive global command surface: native script fallback, preserved map orientation. */
+#app{direction:ltr}
+#app[data-reading-direction=rtl] .brief,#app[data-reading-direction=rtl] aside,#app[data-reading-direction=rtl] .mission,#app[data-reading-direction=rtl] .info,#app[data-reading-direction=rtl] .modebar{direction:rtl;text-align:start}
+#app[data-reading-direction=rtl] .cards,#app[data-reading-direction=rtl] .cardCopy,#app[data-reading-direction=rtl] .selectionCopy{direction:rtl;text-align:start}
+#app[data-reading-direction=rtl] .cardMeta,#app[data-reading-direction=rtl] .stats,#app[data-reading-direction=rtl] .mapwrap,#app[data-reading-direction=rtl] canvas,#app[data-reading-direction=rtl] .sectorRibbon{direction:ltr}
+#app[data-reading-direction=rtl] .briefmark{left:32px;right:auto}
+#app[data-reading-direction=rtl] .brief h2{direction:ltr;text-align:left}
+#app[data-reading-direction=rtl] .orderbar button span:last-of-type{direction:rtl}
+#app[data-language]:not([data-language=en]) .tabs button{letter-spacing:0;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+#app[data-language]:not([data-language=en]) .statLabel,#app[data-language]:not([data-language=en]) .phase{letter-spacing:0}
+#app[data-language]:not([data-language=en]) .cardCopy b,#app[data-language]:not([data-language=en]) .selectionCopy b{overflow-wrap:anywhere}
+#app[data-language]:not([data-language=en]) .mission-top{flex-wrap:wrap;gap:4px}
+#app[data-language]:not([data-language=en]) .sectorRibbon button{letter-spacing:0;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app[data-language]:not([data-language=en]) .orderbar button{white-space:normal;line-height:1.1}
+.languagePanel{margin:13px 0 12px;border:1px solid #426c71;background:linear-gradient(110deg,#142b35,#101c28);padding:8px 10px;border-radius:6px;box-shadow:inset 0 1px 0 #c9f9e90c}
+.languageRow{display:flex;align-items:center;gap:9px;min-height:40px;color:#e1f8f4}
+.languageGlyph{font-size:21px;color:var(--accent);line-height:1}
+.languageRow b{font-size:12px;font-weight:850}
+.languageRow select{margin-inline-start:auto;min-width:130px;max-width:62%;font-size:13px;line-height:1.25;padding:7px 9px;min-height:38px}
+.languageTools{border-top:1px solid #324a56;margin-top:7px;padding-top:5px}
+.languageTools summary{font-size:12px;color:#a7d8d2;cursor:pointer;font-weight:750;min-height:25px;display:list-item;padding:4px 0}
+.languageTools p{font-size:11px;line-height:1.4;margin:5px 0 8px;color:#c1d3d9}
+.languageActions{display:flex;flex-wrap:wrap;gap:7px}
+.languageActions button,.languageUpload{font:inherit;font-size:11px;font-weight:750;border:1px solid #577b81;background:#1a333e;border-radius:4px;padding:9px 10px;min-height:35px;color:#daf4ef;display:inline-flex;align-items:center;cursor:pointer}
+.languageUpload{position:relative;overflow:hidden}.languageUpload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.languageUpload:focus-within,.languageActions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-locale-status]{font-size:11px;display:block;margin-top:5px;color:#ffb9a8}
+[data-locale-status][data-ok=true]{color:#9de7c7}
+#languageOpen{font-size:17px;color:var(--accent);background:#152e36;border-color:#4d7a80}
+#languageOpen span{filter:saturate(.7)}
+/* Give tactical controls crisp, consistent contrast and a little extra breathing room. */
+.tabs button:focus-visible,.orderbar button:focus-visible,.languageRow select:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tabs button.active{box-shadow:inset 0 -3px 0 var(--accent),inset 0 0 24px #79e7cc0c}
+.card:hover:not(.unavailable){border-color:#86c8ba}
+@media(max-width:620px) and (orientation:portrait){.languagePanel{margin:9px 0;padding:6px 8px}.languageRow{min-height:36px}.languageRow select{min-height:35px;padding:6px 8px}.topcontrols button#languageOpen{width:32px}.languageTools summary{min-height:24px}.brief .difficultyLabel{gap:6px;flex-wrap:wrap}.difficultyLabel select{max-width:100%;min-width:145px}.statLabel{font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orderbar button{max-width:86px}.cardCopy{min-width:0}.tabs button{min-width:0}.brand h1{font-size:17px}}
+@media(max-width:370px){.topcontrols{gap:2px}.topcontrols button,#languageOpen{width:29px!important}.brand h1{font-size:15px}}
+/* Compact briefing and live, assumption-based growth planning. */
+.welcome{padding:clamp(18px,3vw,34px)}
+.welcome h2{font-size:clamp(44px,7vw,66px);margin:10px 0 12px}
+.welcome .brief-grid{margin:12px 0 15px}
+.welcome .careerPanel{margin-top:8px}
+.qPriority .qForecast{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-inline-start:auto;white-space:nowrap}
+.qForecast span{font-size:8px;color:#cdbaf0;letter-spacing:.3px}
+.qForecast b{font-size:13px;color:#e7d9ff;font-variant-numeric:tabular-nums}
+.qPriority>#qEnemy{margin-inline-start:7px}
+@media(max-width:620px) and (orientation:portrait){.welcome h2{font-size:clamp(35px,10vw,46px);margin:8px 0 10px}.welcome .brief-grid{margin:9px 0 11px}.welcome .brief-grid>div{padding:6px}.welcome .brief-grid .briefIcon{display:none}.welcome .careerPanel{margin-top:5px}.qForecast b{font-size:11px}.qForecast span{font-size:7px}.qPriority .qForecast{flex-direction:row;align-items:baseline;gap:4px}}

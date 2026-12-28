@@ -1,0 +1,16 @@
+
+.resultScorecard{display:grid;gap:.4rem;margin:.8rem 0;color:inherit;font-size:.875rem}
+.resultScorecard a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#printResult,#printControls{min-height:44px;width:100%;margin:.35rem 0}
+@media print{
+ @page{margin:15mm}
+ html,body,#app{display:block!important;position:static!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;background:white!important;color:black!important}
+ #app>*{display:none!important}
+ #app[data-print-view="result"]>#result,#app[data-print-view="controls"]>#settings{display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;background:white!important;padding:0!important}
+ #result .brief,#settings .brief{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;background:white!important;border:0!important;box-shadow:none!important}
+ #result *,#settings *{color:black!important;text-shadow:none!important;background:transparent!important;box-shadow:none!important}
+ #settings button,#settings .languagePanel,#settings .settingRow,#settings .settingsGrid~h3,#result button,#result a{display:none!important}
+ #settings .settingsGrid{display:block!important}
+ #result .brief::after{content:"Station: __________________    Player: __________________";display:block;margin-top:2em}
+ #result .eyebrow::before,#settings .eyebrow::before{content:"Portal Command · "}
+}

@@ -1,0 +1,22 @@
+{
+  "files": {
+    "ascension.js": "722b8c3584cf39a66f0b2a15313cef88e3b3c63a67d23d4989825847aaf09727",
+    "cinematic.css": "e9059839db3cedf1121df5d4f62c3b18cd48d844d171619aeb28beb2b5ba8951",
+    "cinematic.js": "48d7131fe5eeeb657fb739babd5ac4b7c78aec70bfabf1fee7f35638f7482f0c",
+    "game.js": "363b04a4bcef7b281e45a05ca5235e274cc108b5c81ff66cbf96914ffc99cb6a",
+    "global.css": "c39ff8bd2b389ed3bb55b72952344490ab63c78da163d51aaeff26a4cf0bc3b7",
+    "i18n.js": "ae6bf39ddb6df6e58322569c87ec95edae2394f295512222ef6f6d268079c812",
+    "index.html": "265346911442bca43841dc4ef0bf475af850d7d8112c74eeeeb56c0cc9df93ad",
+    "locales.js": "9de837004099734f023be4dd5aeb0a55050c31aac343e1154af24e49bb1ed7f8",
+    "operations.css": "5e1c6cb7372046b165d72734d8769cc4292b23770597be3aaaec7c8f3d26ca30",
+    "operations.js": "bf9c6dabb4ddacf6b5a544623566db4ca1a4336efea45614d8dfc81e17187ab8",
+    "quantum.css": "a1d591e80648654a646106c2b8ba1ea644fb9d5e441e51626fc47b78c218b37b",
+    "quantum.js": "008746fd7cfe08d1ade4ffbe7b5a8f0a6e7966ab8e55ad627b8169a6480da3d1",
+    "station.css": "c8bb634555ff44196c9b477e985f52456c92c86eec41c776fd8a768b86e42593",
+    "style.css": "957d515ec934f18f1bdcb98000d308a9623da3ca049ae9bead2af5444aec6eab",
+    "tactics.css": "4aba380f413a90b9385f657ce48fca3b3dac694f78080e14985515f05a6827b1",
+    "tactics.js": "7f4928e5a4dca7597bb2b840b0fd84da6e7a7be68d806dec4d8c92c9c13fe383",
+    "tactics.wasm": "3a99244736b80de0ee04bee94b80fdc5c413d9c0fd31c51cfca15c39dde273d4"
+  },
+  "release": "1.8"
+}

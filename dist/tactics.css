@@ -1,0 +1,27 @@
+/* Tactical Ascension: a compact command overlay; usable without covering the production catalog. */
+.dockActions{display:flex;align-items:center;gap:6px}
+#tacticsToggle{width:auto;min-width:66px;min-height:38px;padding:7px 10px;font-size:12px;letter-spacing:.02em;background:linear-gradient(135deg,#274e54,#162d3b);border:1px solid #6aa7b1;color:#d2f8f1}
+#tacticsToggle[aria-expanded=true]{border-color:#85fdda;box-shadow:inset 0 -2px #83e9cf}
+.tacticalPanel{position:absolute;right:56px;top:12px;z-index:7;width:min(330px,calc(100% - 72px));max-height:calc(100% - 105px);overflow:auto;overscroll-behavior:contain;padding:13px;background:linear-gradient(140deg,#233846f8,#0d1a23fc 68%);border:1px solid #719ba8;border-top:3px solid #65d6c5;box-shadow:0 14px 40px #000b;backdrop-filter:blur(15px);color:#e3f5f1}
+.tacticalPanel[hidden]{display:none}
+.tacticsHeading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.tacticsHeading small{display:block;font-size:11px;color:#9fbcc8;font-weight:700;letter-spacing:.12em}
+.tacticsHeading strong{display:block;font-size:21px;color:#eafcf6;margin-top:3px}
+#tacticsClose{width:42px;height:42px;font-size:22px}
+.intelBlock{padding:10px;border:1px solid #4d707d;background:#10262e;margin-bottom:12px;display:grid;gap:5px}
+.intelBlock b{font-size:14px;color:#99edd7}.intelBlock small{font-size:12px;color:#c1d7db;line-height:1.4}
+.tacticalInputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tacticalInputs label{font-size:12px;font-weight:750;display:grid;gap:5px;color:#c6dce0}
+.tacticalInputs select{min-width:0;width:100%;min-height:44px;background:#192f3b;color:#f0faf9;font:inherit;border:1px solid #668d9a;padding:6px;border-radius:3px}
+.tacticalButtons{display:grid;gap:7px}
+.tacticalButtons button{min-height:43px;font-weight:750;font-size:13px;text-align:left;padding:8px 11px;background:linear-gradient(130deg,#2e4655,#1c2e39);border:1px solid #64818c}
+.tacticalButtons button:disabled{opacity:.42;cursor:not-allowed}
+.tacticalPanel details{margin-top:11px;color:#acd3d8;font-size:12px;line-height:1.5}
+.tacticalPanel details summary{cursor:pointer;font-weight:750;padding:5px 0}
+.tacticalPanel details p{margin:6px 0 0}
+.fogChoice{display:flex;gap:9px;align-items:center;justify-content:center;color:#def9f0;font-size:14px;font-weight:650;margin:9px 0}
+.fogChoice input{width:21px;height:21px;accent-color:#63d6c2}
+.checkpointButton{width:100%;font-size:13px;min-height:44px;padding:9px;margin-top:8px;border-color:#71b9b7;color:#c4f8ed;background:#203e47;font-weight:850}
+.checkpointButton[hidden]{display:none}.resultTactical{font-size:14px;color:#c0e9e3;padding:10px 0}
+@media(max-width:620px) and (orientation:portrait){.tacticalPanel{top:7px;right:7px;left:7px;width:auto;max-height:calc(100% - 16px);padding:10px}.tacticsHeading strong{font-size:18px}.tacticalPanel details{font-size:12px}.tacticalButtons{grid-template-columns:1fr 1fr}.tacticalButtons button:last-child{grid-column:1/-1}#tacticsToggle{min-height:35px}.tacticalInputs select{font-size:14px}.fogChoice{font-size:13px}}
+@media(max-height:570px) and (orientation:landscape){.tacticalPanel{max-height:calc(100% - 64px);inset:5px 48px auto auto;padding:8px}.tacticalButtons{grid-template-columns:1fr 1fr}.tacticalButtons button:last-child{grid-column:1/-1}.tacticsHeading{margin-bottom:5px}.intelBlock{padding:5px;margin-bottom:6px}}
