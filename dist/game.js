@@ -107,21 +107,38 @@ function tick(dt){elapsed+=dt;tickExpansion(dt);airCd=Math.max(0,airCd-dt);reinf
 const stationResults = [];
 function appendMatchScorecard(container, outcome, level, seconds) {
  const duration = Math.floor(seconds);
- const row = [outcome, level, duration].join(',');
- stationResults.push(row);
+ const match = { outcome, level, duration };
+ stationResults.push(match);
+ const bestWins = new Map();
+ for (const [index, result] of stationResults.entries()) {
+  if (result.outcome !== 'VICTORY') continue;
+  const best = bestWins.get(result.level);
+  if (!best || result.duration < best.duration) {
+   bestWins.set(result.level, { duration: result.duration, round: index + 1 });
+  }
+ }
+ if (bestWins.size) {
+  const heading = document.createElement('strong');
+  heading.textContent = 'Fastest wins this session (battle time)';
+  container.append(document.createElement('br'), heading);
+  for (const [difficulty, best] of bestWins) {
+   const time = Math.floor(best.duration / 60) + 'm ' + best.duration % 60 + 's';
+   container.append(document.createElement('br'), difficulty + ': ' + time + ' (match ' + best.round + ')');
+  }
+ }
  const header = 'Outcome,Difficulty,Battle seconds\r\n';
 
  function addDownload(label, filename, rows) {
   const link = document.createElement('a');
   link.textContent = label;
   link.download = filename;
-  link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(header + rows.join('\r\n') + '\r\n');
+  link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(header + rows.map(result => [result.outcome, result.level, result.duration].join(',')).join('\r\n') + '\r\n');
   link.style.color = 'inherit';
   container.append(document.createElement('br'), link);
  }
 
  addDownload('Download match scorecard (CSV)',
-  'portal-command-' + level + '-' + outcome.toLowerCase() + '-' + duration + 's.csv', [row]);
+  'portal-command-' + level + '-' + outcome.toLowerCase() + '-' + duration + 's.csv', [match]);
  if (stationResults.length > 1) {
   addDownload('Download this session (' + stationResults.length + ' matches, CSV)',
    'portal-command-session-' + stationResults.length + '-matches.csv', stationResults);
