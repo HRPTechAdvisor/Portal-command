@@ -3,10 +3,11 @@
     "ascension.js": "722b8c3584cf39a66f0b2a15313cef88e3b3c63a67d23d4989825847aaf09727",
     "cinematic.css": "e9059839db3cedf1121df5d4f62c3b18cd48d844d171619aeb28beb2b5ba8951",
     "cinematic.js": "48d7131fe5eeeb657fb739babd5ac4b7c78aec70bfabf1fee7f35638f7482f0c",
-    "game.js": "363b04a4bcef7b281e45a05ca5235e274cc108b5c81ff66cbf96914ffc99cb6a",
+    "developer.css": "f21dfde2a0dea2423a06d2d107ead484a18b6cb48593cdfc64ad640a6767c8bb",
+    "game.js": "33b2b3a2a406d18f1765605bf63b027699533da3058ad47e5cb12ab2c3ac635c",
     "global.css": "c39ff8bd2b389ed3bb55b72952344490ab63c78da163d51aaeff26a4cf0bc3b7",
     "i18n.js": "ae6bf39ddb6df6e58322569c87ec95edae2394f295512222ef6f6d268079c812",
-    "index.html": "265346911442bca43841dc4ef0bf475af850d7d8112c74eeeeb56c0cc9df93ad",
+    "index.html": "f594c7535e169340cc0d00e350f24fba1cb640232cf8b4734065c32c71e13560",
     "locales.js": "9de837004099734f023be4dd5aeb0a55050c31aac343e1154af24e49bb1ed7f8",
     "operations.css": "5e1c6cb7372046b165d72734d8769cc4292b23770597be3aaaec7c8f3d26ca30",
     "operations.js": "bf9c6dabb4ddacf6b5a544623566db4ca1a4336efea45614d8dfc81e17187ab8",
@@ -18,5 +19,5 @@
     "tactics.js": "7f4928e5a4dca7597bb2b840b0fd84da6e7a7be68d806dec4d8c92c9c13fe383",
     "tactics.wasm": "3a99244736b80de0ee04bee94b80fdc5c413d9c0fd31c51cfca15c39dde273d4"
   },
-  "release": "1.8"
+  "release": "1.9"
 }

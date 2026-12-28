@@ -75,3 +75,6 @@ Original procedural map, graphics, names and interface. No external assets or ru
 
 ### Release synchronization
 The Site v1.7 source was selected as the master because it contained the most complete gameplay, then merged with GitHub's newer station features. This unified v1.8 release is canonical in `dist/`. Both hosts must deploy the same runtime bytes, verified with `dist/release.json`. After merging future changes, run all regression checks, regenerate the manifest with `python3 scripts/verify_release.py --write`, and publish that same directory to both hosts. Do not overwrite the Site with an older GitHub build or edit the two live games independently. Browser-local career progress, checkpoints and language preferences are origin-specific and are not automatically shared between hosts.
+
+## V1.9 — Developer branding and hiring
+Created by **DjTrippiePea · HRPTechAdvisor**, published through HRP Game Studios. The briefing, game masthead and debrief provide accessible entry points to a developer and hiring profile. View the [GitHub portfolio](https://github.com/HRPTechAdvisor) or use the game's project-inquiry link. The profile pauses and restores the current game when opened during a battle. No personal information is collected by Portal Command.

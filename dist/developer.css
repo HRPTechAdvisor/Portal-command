@@ -1,0 +1,36 @@
+/* Developer credit: compact in the game, substantial in the accessible profile. */
+.developerStudio{background:transparent;border:0;padding:0;color:var(--muted);text-align:start;cursor:pointer;text-decoration:underline;text-underline-offset:3px;line-height:1.35}
+.developerStudio:hover,.developerStudio:focus-visible{color:var(--accent)}
+.creatorCredit{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:9px 0;border-top:1px solid #49616b;border-bottom:1px solid #49616b;margin:0 0 14px;font-size:13px;color:#bdd0d2}
+.creatorCredit strong{color:#edf7f7}
+.creatorLink{min-height:40px;padding:5px 0;color:#9fe6e4;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;font-size:14px;cursor:pointer;font-weight:750}
+.creatorLink:focus-visible,.developerStudio:focus-visible,.developerActions a:focus-visible,#closeDeveloper:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.creatorDebrief{width:100%;margin-top:.5rem}
+.developerOverlay{z-index:30}
+.developerPanel{max-width:600px;font-size:16px;color:#dcebed;padding:clamp(19px,4vw,36px)}
+.developerHeading{display:flex;align-items:flex-start;gap:16px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #4a626c}
+.developerHeading .eyebrow{line-height:1.45;font-size:11px;letter-spacing:1.6px}
+.developerHeading h2{font-size:clamp(26px,6vw,46px);line-height:1.06;letter-spacing:-1px;margin:12px 0 4px;overflow-wrap:anywhere}
+.developerPanel p{font-size:15px;line-height:1.55;margin:8px 0;color:#c8d9dd}
+.developerHeading p{margin:4px 0}
+#closeDeveloper{width:44px;height:44px;flex:0 0 44px;border:1px solid #66828d;background:#203440;color:#eef6f7;font-size:27px}
+.developerIntro{padding-top:12px}
+.developerIntro h3{font-size:16px;margin:20px 0 12px;color:#f0fafb}
+.developerServices{list-style:none;display:grid;gap:9px;padding:0;margin:0 0 18px}
+.developerServices li{display:grid;gap:4px;padding:12px 14px;border:1px solid #415a65;background:#10252f}
+.developerServices strong{font-size:15px;color:#e6f4f4}
+.developerServices span{font-size:14px;color:#b6cbd1;line-height:1.4}
+.developerActions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.developerActions a{display:grid;place-items:center;text-align:center;min-height:48px;padding:10px;border:1px solid #73a3aa;font-weight:850;font-size:14px;text-decoration:none}
+.developerPrimary{background:#93ded8;color:#10262c}
+.developerSecondary{background:#1b303c;color:#e4f3f3}
+.developerActions a:hover{filter:brightness(1.13)}
+.developerPanel .developerNote{font-size:12px;line-height:1.45;color:#a2b7c1;margin:13px 0 2px}
+#returnDeveloper{width:100%;margin-top:4px}
+@media(max-width:430px){.creatorCredit{gap:2px;align-items:flex-start}.creatorCredit .creatorLink{min-height:34px}.developerActions{grid-template-columns:1fr}.developerPanel .developerHeading h2{font-size:30px}.developerPanel .developerHeading{padding-bottom:10px}.developerServices li{padding:10px 12px}}
+@media(max-height:570px) and (orientation:landscape){.developerPanel{padding:18px 24px}.developerPanel .developerHeading h2{font-size:30px}.developerServices{grid-template-columns:repeat(3,1fr)}.developerServices li{padding:9px}.developerHeading p{font-size:14px}}
+/* Tap the complete masthead on compact touch screens, not only the small credit label. */
+.brand{position:relative}
+.developerStudio::after{content:"";position:absolute;inset:0}
+.brandDeveloper{letter-spacing:.5px;text-transform:none;color:#9fe6e4}
+@media(max-width:1100px){.brandDeveloper{display:none}}

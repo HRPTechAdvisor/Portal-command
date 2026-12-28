@@ -7,7 +7,7 @@ manifest = dist / "release.json"
 parser = argparse.ArgumentParser()
 parser.add_argument("--write", action="store_true")
 args = parser.parse_args()
-data = {"release": "1.8", "files": {
+data = {"release": "1.9", "files": {
     p.relative_to(dist).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
     for p in sorted(dist.rglob("*")) if p.is_file() and p != manifest and p.name != ".nojekyll"
 }}

@@ -88,8 +88,32 @@ test('unified debrief records once per completed game, preserves career and tact
 test('unified production index contains both master modules and printable panels',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
  for(const asset of ['tactics.js','operations.js','quantum.js','ascension.js','game.js','cinematic.js','locales.js','i18n.js','station.css']){
-  assert.ok(html.includes(asset+'?v=1.8'),asset);
+  assert.ok(html.includes(asset+'?v=1.9'),asset);
   assert.ok(fs.existsSync(path.join(__dirname,'../dist',asset)),asset);
  }
  for(const id of ['resultScorecard','printResult','printControls','resumeCheckpoint','operationMode'])assert.ok(html.includes('id="'+id+'"'),id);
+});
+
+test('developer credits open from briefing, during play, and after debrief without losing pause state',()=>{
+ const run=runtime();
+ run("reset();$('developerHeader').click()");
+ assert.equal(run("modalOpen"),'developer');
+ assert.equal(run("paused"),true);
+ assert.equal(run("$('developer').classList.contains('hidden')"),false);
+ run("$('closeDeveloper').click()");
+ assert.equal(run("paused"),false);
+ assert.equal(run("$('developer').classList.contains('hidden')"),true);
+ run("setPaused(true);$('developerBriefing').click();$('returnDeveloper').click()");
+ assert.equal(run("paused"),true);
+ run("setPaused(false);finishBattle(true,'Test');$('developerResult').click();$('closeDeveloper').click()");
+ assert.equal(run("playing"),false);
+ assert.equal(run("$('result').classList.contains('hidden')"),false);
+});
+test('public branding and actionable portfolio links exist in the production release',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
+ for(const id of ['developerHeader','developerBriefing','developerResult','developer','closeDeveloper','returnDeveloper'])assert.ok(html.includes('id="'+id+'"'),id);
+ assert.ok(html.includes('https://github.com/HRPTechAdvisor'));
+ assert.ok(html.includes('name="author"'));
+ assert.ok(html.includes('developer.css?v=1.9'));
+ assert.ok(html.includes('rel="noopener noreferrer"'));
 });
