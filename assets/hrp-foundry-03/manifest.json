@@ -1,0 +1,76 @@
+{
+  "collection": "HRP Asset Foundry 03",
+  "version": "3.0.0",
+  "units": "meters",
+  "coordinate_system": "glTF Y-up",
+  "assets": [
+    {
+      "id": "skyforge_interceptor",
+      "name": "Skyforge Interceptor",
+      "category": "aircraft",
+      "file": "models/skyforge_interceptor.glb",
+      "triangles": 5128,
+      "components": 34,
+      "meters": [
+        4.585,
+        4.8,
+        1.405
+      ],
+      "bytes": 257056,
+      "animation_clips": [],
+      "skeletal": false
+    },
+    {
+      "id": "citadel_gate",
+      "name": "Citadel Gate",
+      "category": "structure",
+      "file": "models/citadel_gate.glb",
+      "triangles": 5548,
+      "components": 27,
+      "meters": [
+        7.05,
+        1.44,
+        3.43
+      ],
+      "bytes": 254920,
+      "animation_clips": [
+        "Gate_Open_Close"
+      ],
+      "skeletal": false
+    },
+    {
+      "id": "sentinel_relay",
+      "name": "Sentinel Relay",
+      "category": "structure",
+      "file": "models/sentinel_relay.glb",
+      "triangles": 5944,
+      "components": 30,
+      "meters": [
+        2.299,
+        2.299,
+        3.905
+      ],
+      "bytes": 291328,
+      "animation_clips": [
+        "Radar_Sweep"
+      ],
+      "skeletal": false
+    },
+    {
+      "id": "field_repair_bay",
+      "name": "Field Repair Bay",
+      "category": "structure",
+      "file": "models/field_repair_bay.glb",
+      "triangles": 6236,
+      "components": 51,
+      "meters": [
+        3.6,
+        4.12,
+        3.02
+      ],
+      "bytes": 296608,
+      "animation_clips": [],
+      "skeletal": false
+    }
+  ]
+}
