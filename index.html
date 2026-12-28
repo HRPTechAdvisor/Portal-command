@@ -15,6 +15,14 @@
 <link rel="stylesheet" href="tactics.css?v=1.9">
 <link rel="stylesheet" href="station.css?v=1.9">
 <link rel="stylesheet" href="developer.css?v=1.9">
+<style>
+/* Field usability pass: visible keyboard focus and touch-friendly controls. */
+#app button:focus-visible,#app a:focus-visible,#app select:focus-visible,#app input:focus-visible{outline:3px solid var(--focus,#b4fff0);outline-offset:2px}
+#app .cards{overscroll-behavior:contain}
+#app .brief{overscroll-behavior:contain}
+@media(pointer:coarse){#app .maptools button{min-width:44px;min-height:44px}#app .orderbar button{min-height:48px}#app .topcontrols button{min-height:44px}#app .creatorLink{min-height:44px}}
+@media(max-width:620px) and (orientation:portrait){#app .stat b{font-variant-numeric:tabular-nums;font-size:clamp(13px,4vw,18px)}#app .stat small{overflow:hidden;text-overflow:ellipsis;max-width:100%}#app .stat>div{min-width:0}#app .cards .card{scroll-snap-align:start}#app .orderbar{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}}
+</style>
 </head>
 <body><div id="app">
 <header class="hud">
@@ -74,7 +82,7 @@
   <div id="qSummary" class="qSummary" hidden><div class="qPriority"><div><span>ALLOY GROWTH</span><strong id="qGrowth">×1.00</strong></div><div class="qForecast" title="Projected passive alloy income after the next research tier, assuming current network and holdings."><span>NEXT TIER</span><b id="qProjection">—</b></div><span id="qEnemy">Rival T0</span></div><div id="qNetwork">Build a powered Portal Relay to start.</div><div class="qResearch"><span id="qResearch">Research tier 0/7</span><span id="qChrono" hidden></span></div><div class="qMeter"><i id="qProgress"></i></div><div class="qTiers" aria-label="Quantum research tier track"><span id="qTier1" title="Phase Jump">T1</span><span id="qTier2" title="Entangled Shield">T2</span><span id="qTier3" title="Chrono Forge">T3</span><span id="qTier4" title="Fabrication Echo">T4</span><span id="qTier5" title="Amplification">T5</span><span id="qTier6" title="Amplification">T6</span><span id="qTier7" title="Maximum growth">T7</span></div></div>
   <div id="cards" class="cards" aria-label="Available structures and units"></div>
   <div class="production"><div class="productionTitle"><span>PRODUCTION QUEUE</span><b id="queueCount">0 / 8</b></div><div id="queue" aria-label="Queued units"></div></div>
-  <div class="footer"><span>HRP GAME STUDIOS</span><span>V1.7 · TACTICAL ASCENSION</span></div>
+  <div class="footer"><span>HRP GAME STUDIOS</span><span>V1.9.1 · FIELD COMMAND</span></div>
  </aside>
 </main>
 <button id="restoreDock" class="restoreDock" title="Show command panel" hidden>▦ Operations</button>
@@ -99,4 +107,9 @@
     <button id="returnDeveloper" class="creatorLink" type="button">Return to Portal Command</button>
   </section>
 </div>
-</div><script src="tactics.js?v=1.9"></script><script src="operations.js?v=1.9"></script><script src="quantum.js?v=1.9"></script><script src="ascension.js?v=1.9"></script><script src="game.js?v=1.9"></script><script src="cinematic.js?v=1.9"></script><script src="locales.js?v=1.9"></script><script src="i18n.js?v=1.9"></script></body></html>
+</div><script src="tactics.js?v=1.9"></script><script src="operations.js?v=1.9"></script><script src="quantum.js?v=1.9"></script><script src="ascension.js?v=1.9"></script><script src="game.js?v=1.9"></script><script src="cinematic.js?v=1.9"></script><script src="locales.js?v=1.9"></script><script src="i18n.js?v=1.9"></script><script>
+/* Keep catalog navigation predictable when switching production categories. */
+document.querySelectorAll('.tabs [data-tab]').forEach(function(tab){
+ tab.addEventListener('click',function(){var cards=document.getElementById('cards');if(cards){cards.scrollTop=0;cards.scrollLeft=0;}});
+});
+</script></body></html>
