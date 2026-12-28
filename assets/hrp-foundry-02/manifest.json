@@ -1,0 +1,64 @@
+{
+  "collection": "HRP Asset Foundry 02",
+  "version": "2.0.0",
+  "units": "meters",
+  "coordinate_system": "glTF Y-up",
+  "assets": [
+    {
+      "id": "atlas_rover",
+      "name": "Atlas exploration rover",
+      "category": "vehicle",
+      "file": "models/atlas_rover.glb",
+      "triangles": 5076,
+      "components": 32,
+      "meters": [
+        2.637,
+        3.23,
+        2.033
+      ],
+      "bytes": 261928
+    },
+    {
+      "id": "helios_reactor",
+      "name": "Helios reactor",
+      "category": "structure",
+      "file": "models/helios_reactor.glb",
+      "triangles": 3448,
+      "components": 21,
+      "meters": [
+        2.341,
+        2.341,
+        2.17
+      ],
+      "bytes": 184832
+    },
+    {
+      "id": "frontier_outpost",
+      "name": "Frontier outpost",
+      "category": "structure",
+      "file": "models/frontier_outpost.glb",
+      "triangles": 3156,
+      "components": 22,
+      "meters": [
+        3.2,
+        2.6,
+        2.915
+      ],
+      "bytes": 147744
+    },
+    {
+      "id": "salvage_case",
+      "name": "Salvage case",
+      "category": "prop",
+      "file": "models/salvage_case.glb",
+      "triangles": 1400,
+      "components": 10,
+      "meters": [
+        1.08,
+        0.88,
+        0.695
+      ],
+      "bytes": 66824
+    }
+  ]
+}
