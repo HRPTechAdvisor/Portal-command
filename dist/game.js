@@ -103,15 +103,29 @@ function tick(dt){elapsed+=dt;tickExpansion(dt);airCd=Math.max(0,airCd-dt);reinf
  appendMatchScorecard($('resultText'), $('resultTitle').textContent, difficulty, elapsed);
  $('result').classList.remove('hidden')}
 }
+// A station session lasts until this page is reloaded.
+const stationResults = [];
 function appendMatchScorecard(container, outcome, level, seconds) {
  const duration = Math.floor(seconds);
- const csv = 'Outcome,Difficulty,Battle seconds\r\n' + [outcome, level, duration].join(',') + '\r\n';
- const link = document.createElement('a');
- link.textContent = 'Download match scorecard (CSV)';
- link.download = 'portal-command-' + level + '-' + outcome.toLowerCase() + '-' + duration + 's.csv';
- link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
- link.style.color = 'inherit';
- container.append(document.createElement('br'), link);
+ const row = [outcome, level, duration].join(',');
+ stationResults.push(row);
+ const header = 'Outcome,Difficulty,Battle seconds\r\n';
+
+ function addDownload(label, filename, rows) {
+  const link = document.createElement('a');
+  link.textContent = label;
+  link.download = filename;
+  link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(header + rows.join('\r\n') + '\r\n');
+  link.style.color = 'inherit';
+  container.append(document.createElement('br'), link);
+ }
+
+ addDownload('Download match scorecard (CSV)',
+  'portal-command-' + level + '-' + outcome.toLowerCase() + '-' + duration + 's.csv', [row]);
+ if (stationResults.length > 1) {
+  addDownload('Download this session (' + stationResults.length + ' matches, CSV)',
+   'portal-command-session-' + stationResults.length + '-matches.csv', stationResults);
+ }
 }
 const map=document.createElement('canvas');map.width=W;map.height=H;const g=map.getContext('2d');
 let s=719;function seeded(){s=(s*1664525+1013904223)>>>0;return s/4294967296}
