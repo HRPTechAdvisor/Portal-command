@@ -99,7 +99,19 @@ function tick(dt){elapsed+=dt;tickExpansion(dt);airCd=Math.max(0,airCd-dt);reinf
  for(let p of projectiles){p.life-=dt;if(p.target.hp<=0){p.life=0;continue}let d=dist(p,p.target),sp=p.speed*dt;if(d<sp+p.target.r*.65){damage(p.target,p.dmg);if(p.splash)for(let o of units.concat(buildings))if(o!==p.target&&o.team!==p.team&&!types[o.type].air&&dist(o,p.target)<p.splash)damage(o,p.dmg*.35);p.life=0;burst(p.target.x,p.target.y,p.heavy?'#ffab61':'#ece8b5',p.heavy?12:3)}else{p.ox=p.x;p.oy=p.y;p.x+=(p.target.x-p.x)/d*sp;p.y+=(p.target.y-p.y)/d*sp}}
  projectiles=projectiles.filter(p=>p.life>0);for(let a of units.concat(buildings))if(a.hp<=0&&!a.dead){a.dead=true;burst(a.x,a.y,'#ff995b',a.building?65:24);burst(a.x,a.y,'#343b32',28);scorch(a.x,a.y,a.r);if(a.building)navRevision++}
  units=units.filter(u=>u.hp>0);buildings=buildings.filter(b=>b.hp>0);
- if(!core(0)||!core(1)){ended=true;playing=false;$('resultTitle').textContent=core(0)?'VICTORY':'DEFEAT';$('resultText').textContent=core(0)?'The Crimson Dominion command core is destroyed. The frontier belongs to the Vanguard.':'Your command core has fallen. Rebuild your strategy and return to the frontier.';$('resultText').textContent+=' Battle time: '+Math.floor(elapsed/60)+'m '+Math.floor(elapsed%60)+'s.';$('result').classList.remove('hidden')}
+ if(!core(0)||!core(1)){ended=true;playing=false;$('resultTitle').textContent=core(0)?'VICTORY':'DEFEAT';$('resultText').textContent=core(0)?'The Crimson Dominion command core is destroyed. The frontier belongs to the Vanguard.':'Your command core has fallen. Rebuild your strategy and return to the frontier.';$('resultText').textContent+=' Battle time: '+Math.floor(elapsed/60)+'m '+Math.floor(elapsed%60)+'s.';
+ appendMatchScorecard($('resultText'), $('resultTitle').textContent, difficulty, elapsed);
+ $('result').classList.remove('hidden')}
+}
+function appendMatchScorecard(container, outcome, level, seconds) {
+ const duration = Math.floor(seconds);
+ const csv = 'Outcome,Difficulty,Battle seconds\r\n' + [outcome, level, duration].join(',') + '\r\n';
+ const link = document.createElement('a');
+ link.textContent = 'Download match scorecard (CSV)';
+ link.download = 'portal-command-' + level + '-' + outcome.toLowerCase() + '-' + duration + 's.csv';
+ link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+ link.style.color = 'inherit';
+ container.append(document.createElement('br'), link);
 }
 const map=document.createElement('canvas');map.width=W;map.height=H;const g=map.getContext('2d');
 let s=719;function seeded(){s=(s*1664525+1013904223)>>>0;return s/4294967296}
