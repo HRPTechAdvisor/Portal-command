@@ -1,0 +1,10 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const source=html.match(/async function sendChat\(input,button,send,refresh,status\)\{[^\n]+\}/)[0];
+const sendChat=vm.runInNewContext('('+source+')');
+test('duplicate sends are suppressed and newer draft survives',async()=>{const input={value:'first'},button={disabled:false};let calls=0,release;const wait=new Promise(r=>release=r);const send=async()=>{calls++;await wait};const p=sendChat(input,button,send,async()=>{},()=>{});await sendChat(input,button,send,async()=>{},()=>{});input.value='next';release();await p;assert.equal(calls,1);assert.equal(input.value,'next');assert.equal(button.disabled,false)});
+test('failed send preserves draft and unlocks button',async()=>{const input={value:'draft'},button={disabled:false};let error;await sendChat(input,button,async()=>{throw Error('offline')},async()=>{},s=>error=s);assert.equal(input.value,'draft');assert.equal(button.disabled,false);assert.equal(error,'offline')});
+test('successful send clears unchanged draft; blank messages ignored',async()=>{const input={value:'draft'},button={disabled:false};let calls=0;const send=async()=>{calls++};await sendChat(input,button,send,async()=>{},()=>{});assert.equal(input.value,'');await sendChat(input,button,send,async()=>{},()=>{});assert.equal(calls,1)});
